@@ -1,31 +1,76 @@
-.App {
-  text-align: center;
+:root {
+  --bg-color: #111111;         /* ดำสนิท */
+  --surface: #ffffff;
+  --accent: #EFFF00;           /* สีเหลืองนีออน */
+  --text-main: #111111;
+  --text-on-dark: #ffffff;
+  --border: #000000;           /* เส้นขอบต้องดำและหนา */
+  --radius: 0px;               /* ขอบคมๆ จะดูจี๊ดกว่า */
+  --transition: 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+/* ปรับ Navbar ให้เด่น */
+.navbar {
+  background: var(--accent);   /* พื้นหลังเหลืองนีออน */
+  border-bottom: 4px solid var(--border);
+  padding: 15px 40px;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+.navbar h1 {
+  font-family: 'Inter', sans-serif;
+  font-weight: 900;            /* หนาพิเศษ */
+  font-style: italic;
+  color: var(--border);
 }
 
-.App-link {
-  color: #61dafb;
+.cart {
+  background: var(--border);
+  color: var(--accent);
+  padding: 8px 15px;
+  font-weight: 900;
+  transform: skew(-10deg);     /* เอียงให้ดูเฟี้ยว */
 }
 
-.heart {
-  color: #ff0000;
+/* ปรับการ์ดหนังสือให้มีมิติแบบ Brutalism */
+.book-card {
+  background: var(--surface);
+  border: 4px solid var(--border); /* เส้นขอบหนา */
+  box-shadow: 8px 8px 0px var(--accent); /* เงาสีเหลืองแข็งๆ */
+  padding: 15px;
+  transition: var(--transition);
 }
 
-.small {
-  font-size: 0.75rem;
+.book-card:hover {
+  transform: translate(-4px, -4px); /* เวลากดให้ยกตัวขึ้น */
+  box-shadow: 12px 12px 0px #00F0FF; /* เปลี่ยนเงาเป็นสีฟ้าไซอัน */
+}
+
+/* ปุ่มที่กดแล้วดูสนุก */
+.cart-btn {
+  background: var(--accent);
+  color: var(--border);
+  border: 3px solid var(--border);
+  font-weight: 900;
+  box-shadow: 4px 4px 0px var(--border);
+}
+
+.cart-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px var(--border);
+}
+
+.detail-btn {
+  background: #ffffff;
+  border: 3px solid var(--border);
+  box-shadow: 4px 4px 0px var(--border);
+}
+
+/* Search Bar จี๊ดๆ */
+.search-input {
+  background: #222;
+  color: var(--accent);
+  border: 3px solid var(--accent) !important;
+  border-radius: 0;
+  padding: 15px 25px !important;
+  font-weight: 800;
 }
